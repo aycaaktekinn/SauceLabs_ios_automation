@@ -1,0 +1,66 @@
+{
+  "loginPage": {
+    "usernameInput": {
+      "type": "accessibilityId",
+      "value": "test-Username"
+    },
+    "passwordInput": {
+      "type": "accessibilityId",
+      "value": "test-Password"
+    },
+    "loginButton": {
+      "type": "accessibilityId",
+      "value": "test-LOGIN"
+    },
+    "loginErrorMessage": {
+      "type": "iosPredicate",
+      "value": "label == 'Username and password do not match any user in this service.'"
+    },
+    "productsTitle": {
+      "type": "accessibilityId",
+      "value": "PRODUCTS"
+    }
+  },
+  "productsPage": {
+    "productsTitle": {
+      "type": "accessibilityId",
+      "value": "PRODUCTS"
+    },
+    "viewToggleButton": {
+      "type": "accessibilityId",
+      "value": "test-Toggle"
+    },
+    "sortButton": {
+      "type": "accessibilityId",
+      "value": "test-Modal Selector Button"
+    },
+    "priceLowToHighOption": {
+      "type": "accessibilityId",
+      "value": "Price (low to high)"
+    },
+    "productCards": {
+      "type": "accessibilityId",
+      "value": "test-Item"
+    }
+  },
+  "productDetailsPage": {
+    "addToCartButton": {
+      "type": "accessibilityId",
+      "value": "ADD TO CART"
+    }
+  },
+  "cartPage": {
+    "cartIcon": {
+      "type": "accessibilityId",
+      "value": "test-Cart"
+    },
+    "cartPageTitle": {
+      "type": "accessibilityId",
+      "value": "YOUR CART"
+    },
+    "selectedProductName": {
+      "type": "accessibilityId",
+      "value": "Sauce Labs Onesie"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Projenin ait olduğu paket veya organizasyon bilgisi -->
+    <groupId>com.saucelabs.ios</groupId>
+
+    <!-- Projenin Maven üzerindeki adı -->
+    <artifactId>saucelabs-ios-automation</artifactId>
+
+    <!-- Projenin mevcut sürümü -->
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+
+        <!--
+            Bilgisayarda Java 21 kullanılsa bile proje
+            Java 17 uyumluluğunda derlenir.
+        -->
+        <maven.compiler.release>17</maven.compiler.release>
+
+        <!-- Projedeki metin dosyalarının karakter kodlaması -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Bağımlılık sürümleri -->
+        <appium.version>10.1.1</appium.version>
+        <testng.version>7.11.0</testng.version>
+        <cucumber.version>7.20.1</cucumber.version>
+        <jackson.version>2.20.1</jackson.version>
+        <commons.configuration.version>2.12.0</commons.configuration.version>
+        <slf4j.version>2.0.17</slf4j.version>
+
+        <!-- Allure Java adaptörlerinin sürümü -->
+        <allure.version>2.35.3</allure.version>
+
+        <!-- Allure Maven plugin sürümü -->
+        <allure.maven.version>2.14.0</allure.maven.version>
+
+        <!-- Maven Surefire plugin sürümü -->
+        <surefire.version>3.5.3</surefire.version>
+
+    </properties>
+
+    <!--
+        Allure bağımlılıklarının birbiriyle uyumlu
+        sürümler kullanmasını sağlar.
+    -->
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+
+        <!--
+            Java kodunun Appium Server ile iletişim kurmasını sağlar.
+            IOSDriver ve XCUITestOptions gibi sınıflar buradan gelir.
+        -->
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client</artifactId>
+            <version>${appium.version}</version>
+        </dependency>
+
+        <!--
+            Testlerin TestNG üzerinden çalıştırılmasını ve
+            Assert işlemlerinin kullanılmasını sağlar.
+        -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JSON locator dosyasını okumak için kullanılır. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!--
+            Feature dosyaları ile Step Definition sınıflarının
+            kullanılmasını sağlar.
+        -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Cucumber senaryolarının TestNG üzerinden
+            çalıştırılmasını sağlar.
+        -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            config.properties dosyasındaki ayarları
+            okumak için kullanılır.
+        -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-configuration2</artifactId>
+            <version>${commons.configuration.version}</version>
+        </dependency>
+
+        <!-- Log mesajlarının terminalde gösterilmesini sağlar. -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Cucumber 7 senaryolarının Allure sonuç dosyalarını
+            üretmesini sağlar.
+        -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            TestNG test yaşam döngüsünü
+            Allure ile entegre eder.
+        -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!--
+                Maven testlerini TestNG üzerinden çalıştırır.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+
+                <configuration>
+
+                    <!-- Test başarısız olursa build de başarısız olur. -->
+                    <testFailureIgnore>false</testFailureIgnore>
+
+                    <!-- Test çıktıları doğrudan terminalde gösterilir. -->
+                    <useFile>false</useFile>
+
+                    <!-- Hata mesajlarının kısaltılmasını engeller. -->
+                    <trimStackTrace>false</trimStackTrace>
+
+                </configuration>
+            </plugin>
+
+            <!--
+                Allure raporunun Maven panelinden
+                oluşturulmasını ve açılmasını sağlar.
+            -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure.maven.version}</version>
+
+                <configuration>
+
+                    <!-- Test sonuçlarının bulunduğu klasör -->
+                    <resultsDirectory>
+                        ${project.build.directory}/allure-results
+                    </resultsDirectory>
+
+                    <!-- Oluşturulan HTML raporunun konumu -->
+                    <reportDirectory>
+                        ${project.build.directory}/allure-report
+                    </reportDirectory>
+
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
