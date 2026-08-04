@@ -358,3 +358,8 @@ logs/
 Bu projenin amacı iOS mobil uygulamalarda test otomasyonunun nasıl yapılandırıldığını uygulamalı olarak göstermektir.
 
 Projede Appium, Cucumber, TestNG, Page Object Model, JSON tabanlı locator yönetimi, loglama ve raporlama yapıları birlikte kullanılmıştır.
+## Kullanım Kılavuzu
+
+Projenin kurulumu, yapılandırılması, çalıştırılması, raporların görüntülenmesi ve hata çözümleri için:
+
+[Proje Kullanım Kılavuzu](USER_GUIDE.md)
