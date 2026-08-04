@@ -606,7 +606,7 @@ komutuyla server başlatılır ve `config.properties` içindeki URL kontrol edil
 Sebep:
 
 - Feature dosyasının yolu yanlış olabilir.
-- Dosya `src/test/resources/features` altında olmayabilir.
+- Dosya `../src/test/resources/features` altında olmayabilir.
 
 Çözüm:
 
@@ -677,7 +677,7 @@ Projede çalışan özel tıklama yöntemi kullanılmalıdır. Normal `click()` 
 
 Sebep:
 
-- `target/test-classes` altında eski feature kopyaları kalmış olabilir.
+- `../target/test-classes` altında eski feature kopyaları kalmış olabilir.
 
 Çözüm:
 
@@ -698,7 +698,7 @@ Sebep:
 
 Çözüm:
 
-`pom.xml` içinde `slf4j-simple` dependency bulunduğu kontrol edilir.
+`../pom.xml` içinde `slf4j-simple` dependency bulunduğu kontrol edilir.
 
 ### Allure komutu bulunamadı
 
@@ -732,7 +732,7 @@ brew cleanup -s
 
 ## 21. GitHub'a Dahil Edilmeyen Dosyalar
 
-Aşağıdaki dosya ve klasörler `.gitignore` ile dışarıda bırakılır:
+Aşağıdaki dosya ve klasörler `../.gitignore` ile dışarıda bırakılır:
 
 ```text
 target/
@@ -749,7 +749,7 @@ logs/
 config-local.properties
 ```
 
-Swag Labs `.app` dosyası repoya eklenmediği için projeyi klonlayan kullanıcı uygulama dosyasını manuel olarak `apps/` klasörüne eklemelidir.
+Swag Labs `.app` dosyası repoya eklenmediği için projeyi klonlayan kullanıcı uygulama dosyasını manuel olarak `../apps` klasörüne eklemelidir.
 
 ---
 
@@ -773,7 +773,7 @@ Bağımlılıklar yüklenir:
 mvn clean install -DskipTests
 ```
 
-Swag Labs `.app` dosyası `apps/` klasörüne eklenir.
+Swag Labs `.app` dosyası `../apps` klasörüne eklenir.
 
 `config.properties` içindeki simulator ve uygulama yolu kontrol edilir.
 
